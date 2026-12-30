@@ -202,7 +202,8 @@ impl<'m> Session<'m> {
             self.frame(&rest);
         }
         self.finished = true;
-        if !self.skip_stream {
+        // The final pass uses the session audio. Only tests collecting encoder frames need the padded stream tail.
+        if !self.skip_stream && self.stream.keep_enc {
             self.stream.finish();
         }
         self.redecode(true);
